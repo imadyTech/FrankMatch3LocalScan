@@ -1,0 +1,21 @@
+version: 2
+updates:
+  - package-ecosystem: nuget
+    directory: /BlazorSample
+    schedule:
+      interval: monthly
+    groups:
+      blazor:
+        patterns: ["Microsoft.AspNetCore.*"]
+    ignore:
+      # A new major version also needs a new target framework and .NET SDK in both deployments.
+      - dependency-name: "Microsoft.AspNetCore.*"
+        update-types: ["version-update:semver-major"]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]
